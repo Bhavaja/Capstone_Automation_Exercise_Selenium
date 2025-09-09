@@ -1,16 +1,11 @@
 package pages;
 
-import java.time.Duration;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class ContactUsPage {
-	
-	WebDriver driver;
-	WebDriverWait wait;
+public class ContactUsPage extends BasePage{
 	
 	// **************** Locators **************** //
 	By contactName = By.name("name");
@@ -20,8 +15,7 @@ public class ContactUsPage {
 	By contactSubmit = By.xpath("//input[@type='submit' and @value='Submit']");
 	
     public ContactUsPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));   
+    	super(driver);      
     }
     // **************** Actions **************** //
     public void openUrl(String url) {

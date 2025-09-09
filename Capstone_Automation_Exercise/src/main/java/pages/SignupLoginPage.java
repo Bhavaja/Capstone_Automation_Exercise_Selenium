@@ -1,17 +1,13 @@
 package pages;
 
-import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class SignupLoginPage {
+public class SignupLoginPage extends BasePage{
 	
-	WebDriver driver;
-	WebDriverWait wait;
 	
 	// **************** Locators **************** //
 	By signupLoginLink = By.xpath("//a[contains(text(),'Signup / Login')]");
@@ -44,8 +40,7 @@ public class SignupLoginPage {
 	By logoutLink = By.xpath("//a[contains(text(),'Logout')]");
 
     public SignupLoginPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));   
+    	super(driver);    
     }
     // **************** Actions **************** //
     public void openUrl(String url) {

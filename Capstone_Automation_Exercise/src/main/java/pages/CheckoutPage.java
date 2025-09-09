@@ -8,10 +8,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class CheckoutPage {
+public class CheckoutPage extends BasePage{
 	
-	WebDriver driver;
-	WebDriverWait wait;
+	
 	JavascriptExecutor js;
 	
 	// **************** Locators **************** //
@@ -30,8 +29,7 @@ public class CheckoutPage {
 	By registerLoginLink = By.xpath("//u[contains(text(),'Register / Login')]");
 
     public CheckoutPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));  
+    	super(driver);    
         this.js = (JavascriptExecutor) driver;
     }
     // **************** Actions **************** //
@@ -66,7 +64,7 @@ public class CheckoutPage {
     }
     
     public void clickLogout() {
-    	//wait.until(ExpectedConditions.elementToBeClickable(logoutLink));
+    	wait.until(ExpectedConditions.elementToBeClickable(logoutLink));
     	driver.findElement(logoutLink).click();
     }
     

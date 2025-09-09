@@ -3,16 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests.SignupLoginPageTest">
+      <class name="tests.CheckoutPageTest">
         <methods>
-          <include name="navigateBackToHome"/>
-          <include name="setUp"/>
-          <include name="signupExistingUser"/>
-          <include name="loginValidUser"/>
           <include name="tearDown"/>
-          <include name="signupNewUser"/>
+          <include name="checkoutWithoutLogin"/>
+          <include name="checkoutWithLogin"/>
+          <include name="setUp"/>
         </methods>
-      </class> <!-- tests.SignupLoginPageTest -->
+      </class> <!-- tests.CheckoutPageTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

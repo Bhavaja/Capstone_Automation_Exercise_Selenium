@@ -35,15 +35,13 @@ public class SignupLoginPageTest {
     @Test(priority = 1)
     public void signupNewUser() throws InterruptedException {
     	//signupLoginPage.clickSignupLogin();
-    	signupLoginPage.enterNewName("Me");
-    	signupLoginPage.enterNewEmail("me@gmail.com");
+    	signupLoginPage.enterNewName("Bhavaja");
+    	signupLoginPage.enterNewEmail("bhavaja@gmail.com");
     	signupLoginPage.clickSignup();
-    	/*Assert.assertTrue(driver.getTitle().toLowerCase().contains("signup"),
-                "User is not navigated to signup page'");*/
-    	signupLoginPage.enternewPassword("Me@123");
+    	signupLoginPage.enternewPassword("Bhavaja@123");
     	signupLoginPage.selectDOB("21", "June", "1996");
-    	signupLoginPage.enterFirstName("Me");
-    	signupLoginPage.enterLastName("Sharma");
+    	signupLoginPage.enterFirstName("Bhavaja");
+    	signupLoginPage.enterLastName("Varma");
     	signupLoginPage.enterAddress("Abc colony");
     	signupLoginPage.selectCountry("India");
     	signupLoginPage.enterState("Andhra Pradesh");
@@ -55,7 +53,6 @@ public class SignupLoginPageTest {
     	String expectedMsg = "ACCOUNT CREATED!";
     	Assert.assertEquals(expectedMsg,signupLoginPage.accountCreatedMessage());
     	
-    	//signupLoginPage.clickLogout();
     }
     
     //signup with existing user
@@ -74,7 +71,6 @@ public class SignupLoginPageTest {
     //login with valid user
     @Test(priority = 4)
     public void loginValidUser() throws InterruptedException {
-    	//signupLoginPage.clickSignupLogin();
     	signupLoginPage.enterValidEmail("diana@gmail.com");
     	signupLoginPage.enterValidPassword("Dimple@123");
     	signupLoginPage.clickLogin();
@@ -88,26 +84,13 @@ public class SignupLoginPageTest {
     //login with invalid user
     @Test(priority = 3)
     public void loginInvalidUser() throws InterruptedException {
-    	//signupLoginPage.clickSignupLogin();
     	signupLoginPage.enterValidEmail("maxy@gmail.com");
     	signupLoginPage.enterValidPassword("Maxy@123");
     	signupLoginPage.clickLogin();
     	String expectedMsg = "Your email or password is incorrect!";
     	Assert.assertEquals(expectedMsg,signupLoginPage.invalidLoginMessage());
     	Thread.sleep(2000);
-
-    	
-    	
     }
-    /*@Test
-    public void createNewUser() {
-    	signupLoginPage.clickSignupLogin();
-    	signupLoginPage.enterNewName("Dimple");
-    	signupLoginPage.enterNewEmail("dimple@gmail.com");
-    	signupLoginPage.clickSignup();
-    	Assert.assertTrue(driver.getTitle().toLowerCase().contains("signup"),
-                "User is not navigated to signup page'");
-    }*/
     
     @AfterClass
     public void tearDown() {

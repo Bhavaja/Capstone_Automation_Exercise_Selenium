@@ -6,22 +6,14 @@
   </listeners>
   <test thread-count="5" name="All Tests(failed)">
     <classes>
-      <class name="tests.PaymentPageTest">
+      <class name="tests.CheckoutPageTest">
         <methods>
-          <include name="paymentTest"/>
           <include name="tearDown"/>
+          <include name="checkoutWithoutLogin"/>
+          <include name="checkoutWithLogin"/>
           <include name="setUp"/>
         </methods>
-      </class> <!-- tests.PaymentPageTest -->
-      <class name="tests.SignupLoginPageTest">
-        <methods>
-          <include name="navigateBackToHome"/>
-          <include name="setUp"/>
-          <include name="signupExistingUser"/>
-          <include name="tearDown"/>
-          <include name="signupNewUser"/>
-        </methods>
-      </class> <!-- tests.SignupLoginPageTest -->
+      </class> <!-- tests.CheckoutPageTest -->
     </classes>
   </test> <!-- All Tests(failed) -->
 </suite> <!-- Failed suite [Suite] -->

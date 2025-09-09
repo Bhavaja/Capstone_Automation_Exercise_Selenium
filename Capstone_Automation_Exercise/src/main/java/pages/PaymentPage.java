@@ -1,17 +1,13 @@
 package pages;
 
-import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class PaymentPage {
+public class PaymentPage extends BasePage{
 	
-	WebDriver driver;
-	WebDriverWait wait;
 	JavascriptExecutor js;
 	
 	// **************** Locators **************** //
@@ -32,8 +28,7 @@ public class PaymentPage {
 	By payAndConfirmOrderButton = By.cssSelector("button[data-qa='pay-button']");
 	By orderPlacedMessage = By.xpath("//h2[@data-qa='order-placed']");
     public PaymentPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));  
+    	super(driver);    
         this.js = (JavascriptExecutor) driver;
     }
     // **************** Actions **************** //
@@ -42,17 +37,17 @@ public class PaymentPage {
     }
 
     public void enterValidEmail(String email) {
-    	//wait.until(ExpectedConditions.elementToBeClickable(loginEmail));
+    	wait.until(ExpectedConditions.elementToBeClickable(loginEmail));
     	driver.findElement(loginEmail).sendKeys(email);
     }
     
     public void enterValidPassword(String pass) {
-    	//wait.until(ExpectedConditions.elementToBeClickable(loginPassword));
+    	wait.until(ExpectedConditions.elementToBeClickable(loginPassword));
     	driver.findElement(loginPassword).sendKeys(pass);
     }
     
     public void clickLogin() {
-    	//wait.until(ExpectedConditions.elementToBeClickable(loginButton));
+    	wait.until(ExpectedConditions.elementToBeClickable(loginButton));
     	driver.findElement(loginButton).click();
     }
     

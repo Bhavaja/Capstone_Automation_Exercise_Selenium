@@ -29,7 +29,7 @@ public class ContactUsPageTest {
    
     //download invoice
     @Test(priority = 1)
-    public void downloadInvoiceTest() throws InterruptedException {
+    public void contactUsFormTest() throws InterruptedException {
     	contactUsPage.enterName("Dexter");
     	contactUsPage.enterEmail("dexter@gmail.com");
     	contactUsPage.enterSubject("Delivery update");

@@ -1,15 +1,11 @@
 package pages;
 
-import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class HomePage {
+public class HomePage extends BasePage{
 	
-	WebDriver driver;
-	WebDriverWait wait;
 	
 	// **************** Locators **************** //
 	By signupLoginLink = By.xpath("//a[contains(text(),'Signup / Login')]");
@@ -22,8 +18,7 @@ public class HomePage {
 
    
     public HomePage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));   
+    	super(driver);   
     }
     // **************** Actions **************** //
     public void openUrl(String url) {

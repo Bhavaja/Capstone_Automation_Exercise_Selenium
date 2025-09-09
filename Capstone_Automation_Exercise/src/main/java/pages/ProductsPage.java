@@ -1,17 +1,13 @@
 package pages;
 
-import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class ProductsPage {
+public class ProductsPage extends BasePage{
 	
-	WebDriver driver;
-	WebDriverWait wait;
 	JavascriptExecutor js;
 	
 	// **************** Locators **************** //
@@ -24,8 +20,7 @@ public class ProductsPage {
     By addToCartButton = By.xpath("//button[contains(text(),'Add to cart')]");
 
     public ProductsPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));  
+    	super(driver);  
         this.js = (JavascriptExecutor) driver;
     }
     // **************** Actions **************** //
